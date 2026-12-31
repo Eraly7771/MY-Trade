@@ -28,6 +28,9 @@ jobs:
           flutter create . --platforms=android --project-name me_trade
           cp /tmp/main.dart lib/main.dart
 
+      - name: Internet permission
+        run: sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/>\n    <application|' android/app/src/main/AndroidManifest.xml
+
       - name: Build APK
         run: flutter build apk --release
 
